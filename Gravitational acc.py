@@ -16,3 +16,24 @@ for i in range(len(lengths)):
     f"mean period: {np.mean(periods[i])}, "
     f"estimated g: {g(lengths[i], np.mean(periods[i]))} +- "
     f"{(8*np.pi**2*lengths[i]/np.mean(periods[i])**3)*(np.std(periods[i], ddof=1) / np.sqrt(len(periods[i])))}") 
+
+class PendulumExperiment:
+
+    def __init__(self, label: str, length: float, periods: list[float]) -> None:
+        self.label = label
+        self.length = length 
+        self.periods = periods
+
+    def add_measurement(self, measurement: float) -> None:
+        self.periods.append(measurement)
+
+    def mean_period(self):
+        return np.mean(self.periods)
+
+
+    
+
+
+    
+
+
