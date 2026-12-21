@@ -12,4 +12,7 @@ periods = [[1.42, 1.41, 1.43], [2.01, 2.03, 2.00], [2.46, 2.45, 2.48]] #[s]
 labels = ["Experiment A", "Experiment B", "Experiment C"]
 
 for i in range(len(lengths)):
-    print(f"{labels[i]}, length: {lengths[i]}, mean period: {np.mean(periods[i])}, estimated g: {g(lengths[i], np.mean(periods[i]))} +- {(2*np.pi**2*lengths[i]/np.mean(periods[i])**3)*np.std(periods[i])}")
+    print(f"{labels[i]}, length: {lengths[i]}, "
+    f"mean period: {np.mean(periods[i])}, "
+    f"estimated g: {g(lengths[i], np.mean(periods[i]))} +- "
+    f"{(8*np.pi**2*lengths[i]/np.mean(periods[i])**3)*(np.std(periods[i], ddof=1) / np.sqrt(len(periods[i])))}") 
