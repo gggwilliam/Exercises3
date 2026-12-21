@@ -30,6 +30,25 @@ class PendulumExperiment:
     def mean_period(self):
         return np.mean(self.periods)
 
+    def estimate_gravity(self):
+        return 4*np.pi**2*self.length / self.mean_period()**2
+
+    def estimate_uncertainty(self):
+        return (8*np.pi**2*self.length/self.mean_period()**3)*(np.std(self.periods, ddof=1) / np.sqrt(len(self.periods)))
+
+    def print_summary(self):
+        print(f"Label: {self.label}")
+        print(f"Length: {self.length}")
+        print(f"Mean period: {self.mean_period()}")
+        print(f" g={self.estimate_gravity()} +- {self.estimate_uncertainty()}")
+
+experiment_A = PendulumExperiment(labels[0], lengths[0], periods[0])
+experiment_B = PendulumExperiment(labels[1], lengths[1], periods[1])
+experiment_C = PendulumExperiment(labels[2], lengths[2], periods[2])
+
+experiment_A.print_summary()
+experiment_B.print_summary()
+experiment_C.print_summary()
 
     
 
