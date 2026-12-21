@@ -113,13 +113,47 @@ class Tamagotchi:
             self.food = self.food - minutes
         self.status()
 
+    def display(self) -> None:
+        """Displays an ascii representation of how your pet is doing. 
+        
+        Args:
+            None
+        
+        Returns:
+            None
+        
+        Raises:
+            None
+        
+        Example:
+            None
+        
+        """
+        if self.condition == "dead":
+            print ("x(")
+        else:
+            if self.happiness >= 10:
+                print(":)")
+            elif 0 < self.happiness < 10:
+                print(":I")
+            elif self.happiness <= 0:
+                print(":(")
+
+
 
 friend = Tamagotchi("betterøv")
 
-friend.feed(4)
+friend.feed(20)
 
-friend.play(30)
+friend.play(40)
+friend.display()
 
-friend.play(2)
+
+
+#friend.feed(4)
+
+#friend.play(30)
+
+#friend.play(2)
 
 #friend.status()
