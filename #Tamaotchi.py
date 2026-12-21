@@ -36,12 +36,10 @@ class Tamagotchi:
             None
 
         Returns:
-            food (int): amount of food
-            happiness (int): amount of happiness
-            condition (str): whether dead or alive    
+            None, but prints food, happiness and condition 
         
         Raises:
-            None
+            None 
 
         Example:
             pet.status()
@@ -67,12 +65,12 @@ class Tamagotchi:
             None
 
         Raises:
-            Warning: if amount is not non-negative
-            Warning: if pet is dead
+            prints Warning: if amount is not non-negative
+            prints Warning: if pet is dead
         
         Example:
             pet.feed(5)
-            >>>>> None
+            >>>>> 
         """
         if not amount >= 0:
             print("Warning: Amount must be non-negative")
@@ -98,7 +96,9 @@ class Tamagotchi:
                 Warning: if pet is dead
             
             Example:
-            
+                pet.play(4)
+                >>>>> 
+
             """
         if not minutes >= 0:
             print("Warning: Minutes must be non-negative")
