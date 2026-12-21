@@ -145,7 +145,7 @@ friend = Tamagotchi("betterøv")
 
 friend.feed(20)
 
-friend.play(40)
+friend.play(5)
 friend.display()
 
 
