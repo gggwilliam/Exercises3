@@ -1,2 +1,15 @@
 #Gravitational acc
 
+import numpy as np
+
+def g(L, T):
+    return 4*np.pi**2*L / T**2
+
+lengths = [0.5, 1.0, 1.5] #[m]
+
+periods = [[1.42, 1.41, 1.43], [2.01, 2.03, 2.00], [2.46, 2.45, 2.48]] #[s]
+
+labels = ["Experiment A", "Experiment B", "Experiment C"]
+
+for i in range(len(lengths)):
+    print(f"{labels[i]}, length: {lengths[i]}, mean period: {np.mean(periods[i])}, estimated g: {g(lengths[i], np.mean(periods[i]))} +- {(2*np.pi**2*lengths[i]/np.mean(periods[i])**3)*np.std(periods[i])}")
