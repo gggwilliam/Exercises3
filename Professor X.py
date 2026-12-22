@@ -14,7 +14,26 @@ students = data['name']
 supervision_hours = data['supervision_hours']
 skill_level = data['skill_level']
 
-def group_finder(student_index, hours_left):
+def group_finder(student_index: int, hours_left: int) -> tuple[int, str]:
+    """Finds the group with the highest skill level, within a cartain amount 
+    of hours.
+    
+    Args:
+        student_index (int): index of student of interest
+        hours_left (int): amount of hours available for the professor
+    
+    Returns:
+        tuple: the names of the best group and the total amount of skill
+    
+    Raises:
+        None
+    
+    Example:
+        group_finder(0, 150)
+        >>> Best skill: 297
+            Best group: [np.str_('Steen'), np.str_('Børge'), np.str_('Marianne'), np.str_('Mogens')]
+    
+    """
     if student_index == len(students):
         return 0, []
     skip_skill, skip_name = group_finder(student_index + 1, hours_left)
