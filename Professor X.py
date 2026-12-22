@@ -13,13 +13,25 @@ data = np.genfromtxt(
 students = data['name']
 supervision_hours = data['supervision_hours']
 skill_level = data['skill_level']
-names = []
-group_skill = 0
 
 def group_finder(student_index, hours_left):
     if student_index == len(students):
         return 0, []
-    elif supervision_hours[student_index] <= hours_left:
-        hours_left -= supervision_hours[student_index]
-        return names, group_skill
+    skip_skill, skip_name = group_finder(student_index + 1, hours_left)
+
+    if supervision_hours[student_index] <= hours_left:
+
+            include_skill, include_name = group_finder(student_index + 1, hours_left - supervision_hours[student_index])
+            include_skill += skill_level[student_index]
+            include_name = [students[student_index]] + include_name
+
+            if include_skill > skip_skill:
+                return include_skill, include_name
+
+    return skip_skill, skip_name
+
+best_skill, best_group = group_finder(0, 150)
+
+print("Best skill:", best_skill)
+print("Best group:", best_group)
 
