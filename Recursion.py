@@ -11,8 +11,6 @@
 #that goes through all people and uses the function on them, 
 #and adds a 1 to the index of the corresponding guild. 
 
-
-
 import numpy as np
 
 data = np.genfromtxt('data/shqiperi67.csv', delimiter=',', skip_header=1)
@@ -20,7 +18,23 @@ person_id = data[:,0]
 closest_id = data[:,1]
 guild = data[:,2]
 
-def guild_finder(person_id):
+def guild_finder(person_id: int) -> float:
+    """Returns guild ID of the person of interest
+    
+    Args:
+        person_id (int): id of the person of interest
+    
+    Returns:
+        float: name/number of the guild 
+    
+    Raises:
+        None    
+    
+    Example:
+        guild_finder(0)
+        >>> 7728.0
+    
+    """
     if guild[int(person_id)] != -1:
         return guild[int(person_id)]
     else:
