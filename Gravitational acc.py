@@ -1,8 +1,27 @@
 #Gravitational acc
 
+#pseudo-code:
+
 import numpy as np
 
-def g(L, T):
+def g(L: float, T: float) -> float:
+    """Calculates gravitational acceleration
+    
+    Args:
+        L (float): length of pendulum wire
+        T (float): period og pendulum swing
+    
+    Returns:
+        float: estimate of gravitaitonal acceleration
+    
+    Raises:
+        None    
+    
+    Example:
+        g(0.5, 1.42)
+        >>>>> 9.789331879676014
+    
+    """
     return 4*np.pi**2*L / T**2
 
 lengths = [0.5, 1.0, 1.5] #[m]
@@ -20,6 +39,24 @@ for i in range(len(lengths)):
 class PendulumExperiment:
 
     def __init__(self, label: str, length: float, periods: list[float]) -> None:
+        """Initializes experiment
+        
+        Args:
+            label (str): name for experiment
+            length (float): length of pendulum
+            periods (list[float]): measurements of periods
+        
+        Returns:
+            None
+        
+        Raises:
+            None
+        
+        Example:
+            experiment_A = PendulumExperiment("Experiment A", 0.5, [1.42, 1.41, 1.43])
+            >>>>>
+            
+        """
         self.label = label
         self.length = length 
         self.periods = periods
@@ -50,7 +87,8 @@ experiment_A.print_summary()
 experiment_B.print_summary()
 experiment_C.print_summary()
 
-    
+
+#    LAV TYPEHINTS OG DOCSTRINGS og pseudo-code
 
 
     
